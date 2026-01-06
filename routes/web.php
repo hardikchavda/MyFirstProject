@@ -37,7 +37,10 @@ Route::get("/crud", [HomeController::class, "crud"]);
 Route::post("/insert", [HomeController::class, "insert"])->name('insert');
 Route::get("/show/{id}", [HomeController::class, "show"]);
 
-// Admin Routes
-Route::get("/admin", [adminController::class, "index"]);
-Route::get("/admin/addUser", [adminController::class, "addUser"]);
-Route::get("/admin/editUser", [adminController::class, "editUser"]);
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    // Admin Routes
+    Route::get("/admin", [adminController::class, "index"]);
+    Route::get("/admin/addUser", [adminController::class, "addUser"]);
+    Route::get("/admin/editUser", [adminController::class, "editUser"]);
+});
